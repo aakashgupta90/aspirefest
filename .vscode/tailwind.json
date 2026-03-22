@@ -1,0 +1,29 @@
+{
+  "version": 1.1,
+  "atDirectives": [
+    {
+      "name": "@theme",
+      "description": "Tailwind v4 @theme directive"
+    },
+    {
+      "name": "@plugin",
+      "description": "Tailwind v4 @plugin directive"
+    },
+    {
+      "name": "@source",
+      "description": "Tailwind v4 @source directive"
+    },
+    {
+      "name": "@custom-variant",
+      "description": "Tailwind v4 @custom-variant directive"
+    },
+    {
+      "name": "@utility",
+      "description": "Tailwind v4 @utility directive"
+    },
+    {
+      "name": "@variant",
+      "description": "Tailwind v4 @variant directive"
+    }
+  ]
+}

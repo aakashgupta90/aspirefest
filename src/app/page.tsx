@@ -1,65 +1,75 @@
-import Image from "next/image";
+"use client"
+
+import { useEffect, useState } from "react"
+import { supabase } from "@/lib/supabase"
+import HeroSection from "@/components/home/Hero"
+import EventCarousel from "@/components/home/EventCarousel"
+import DailyThemes from "@/components/home/DailyThemes"
+import GalleryPreview from "@/components/home/GalleryPreview"
+import SponsorsSlider from "@/components/home/SponsorsSlider"
 
 export default function Home() {
+  const [upcomingEvents, setUpcomingEvents] = useState<any[]>([])
+  const [recentEvents, setRecentEvents] = useState<any[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    fetchHomeData()
+  }, [])
+
+  const fetchHomeData = async () => {
+    try {
+      setLoading(true)
+      const [upcoming, recent] = await Promise.all([
+        supabase.from("events").select("*").eq("show_on_home", true).eq("event_status", "upcoming").order("date", { ascending: true }),
+        supabase.from("events").select("*").eq("show_on_home", true).in("event_status", ["completed", "recent"]).order("date", { ascending: false })
+      ])
+
+      setUpcomingEvents(upcoming.data || [])
+      setRecentEvents(recent.data || [])
+    } catch (err) {
+      console.error("Home data fetch error:", err)
+    } finally {
+      setLoading(false)
+    }
+  }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="flex flex-col gap-8 pb-20 overflow-x-hidden">
+      <HeroSection />
+      
+      <div className="-mt-32 relative z-20 space-y-24">
+        {/* Upcoming Events Section */}
+        {upcomingEvents.length > 0 && (
+          <EventCarousel title="Upcoming Events" events={upcomingEvents as any} />
+        )}
+
+        <DailyThemes />
+
+        {/* Recent Events Section */}
+        {recentEvents.length > 0 && (
+          <EventCarousel title="Recent Events" events={recentEvents as any} />
+        )}
+
+        <GalleryPreview />
+
+        <SponsorsSlider />
+        
+        {/* Final CTA Section */}
+        <section className="py-24 px-4">
+           <div className="max-w-7xl mx-auto glass p-12 rounded-[4rem] text-center space-y-8 relative overflow-hidden border border-red-600/10">
+              <div className="absolute inset-0 bg-gradient-to-br from-red-600/10 to-transparent"></div>
+              <div className="relative z-10 space-y-4">
+                 <h2 className="text-6xl font-black italic italic tracking-tighter italic">DON'T MISS THE HYPE</h2>
+                 <p className="text-gray-400 font-bold uppercase tracking-widest text-sm max-w-2xl mx-auto italic">ASPIREFEST 2026 is going to be the biggest celebration yet. Register now and secure your entry for the ultimate showdown.</p>
+              </div>
+              <div className="relative z-10 flex flex-wrap justify-center gap-6 pt-4">
+                 <a href="/register" className="px-12 py-5 bg-red-600 hover:bg-red-700 rounded-full font-black text-xl italic tracking-[0.2em] shadow-2xl transition-all hover:scale-105 active:scale-95">REGISTER NOW 🚀</a>
+                 <a href="/events" className="px-12 py-5 glass hover:bg-white/10 rounded-full font-black text-xl italic tracking-[0.2em] transition-all">VIEW ALL EVENTS</a>
+              </div>
+           </div>
+        </section>
+      </div>
     </div>
-  );
+  )
 }

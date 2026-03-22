@@ -1,0 +1,17 @@
+[
+  {
+    "file": "C:\\Users\\Aakash\\.gemini\\antigravity\\playground\\shadow-shepard\\aspirefest\\src\\components\\layout\\Navbar.tsx",
+    "messages": [
+      {
+        "line": 26,
+        "message": "Error: Cannot access variable before it is declared\n\n`checkUser` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.\n\nC:\\Users\\Aakash\\.gemini\\antigravity\\playground\\shadow-shepard\\aspirefest\\src\\components\\layout\\Navbar.tsx:26:5\n  24 |     \n  25 |     // Check session on load\n> 26 |     checkUser();\n     |     ^^^^^^^^^ `checkUser` accessed before it is declared\n  27 |\n  28 |     // Listen for auth changes\n  29 |     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {\n\nC:\\Users\\Aakash\\.gemini\\antigravity\\playground\\shadow-shepard\\aspirefest\\src\\components\\layout\\Navbar.tsx:45:3\n  43 |   }, []);\n  44 |\n> 45 |   const checkUser = async () => {\n     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n> 46 |     const { data: { session } } = await supabase.auth.getSession();\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n> 47 |     if (session?.user) {\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n> 48 |       setUser(session.user);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n> 49 |       fetchProfile(session.user.id, session.user);\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n> 50 |     }\n     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n> 51 |   };\n     | ^^^^^ `checkUser` is declared here\n  52 |\n  53 |   const fetchProfile = async (userId: string, authUser: any) => {\n  54 |     try {",
+        "ruleId": "react-hooks/immutability"
+      },
+      {
+        "line": 32,
+        "message": "Error: Cannot access variable before it is declared\n\n`fetchProfile` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.\n\nC:\\Users\\Aakash\\.gemini\\antigravity\\playground\\shadow-shepard\\aspirefest\\src\\components\\layout\\Navbar.tsx:32:16\n  30 |        if (session?.user) {\n  31 |          setUser(session.user);\n> 32 |          await fetchProfile(session.user.id, session.user);\n     |                ^^^^^^^^^^^^ `fetchProfile` accessed before it is declared\n  33 |        } else {\n  34 |          setUser(null);\n  35 |          setProfile(null);\n\nC:\\Users\\Aakash\\.gemini\\antigravity\\playground\\shadow-shepard\\aspirefest\\src\\components\\layout\\Navbar.tsx:53:3\n  51 |   };\n  52 |\n> 53 |   const fetchProfile = async (userId: string, authUser: any) => {\n     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n> 54 |     try {\n     | ^^^^^^^^^\n> 55 |       const { data, error } = await supabase\n     …\n     | ^^^^^^^^^\n> 80 |     }\n     | ^^^^^^^^^\n> 81 |   };\n     | ^^^^^ `fetchProfile` is declared here\n  82 |\n  83 |   const handleSignOut = async () => {\n  84 |     await supabase.auth.signOut();",
+        "ruleId": "react-hooks/immutability"
+      }
+    ]
+  }
+]
